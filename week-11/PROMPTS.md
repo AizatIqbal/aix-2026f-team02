@@ -5,23 +5,34 @@ Principle: record your **reasoning**, not just prompts.
 
 ---
 
-## [이슈 #__] 제목 / Title
+## [이슈 #__] 제목 / Marketing Campaigns Tab
 
 **목표(스펙) / Spec**
-- 입력 Input:
+- 입력 Input: Campaign details entered by the user (promotion code, campaign name, channel, start date, end date, budget, and discount value).
 - 처리 Processing:
-- 출력 Output:
+  - Implement an Add Campaign feature in the Marketing tab.
+  - Send campaign data from the frontend to the backend
+  - Add an addCampaign() function to data-access.ts for campaign creation.
+- 출력 Output: A new campaign is saved and displayed in the marketing campaign list.
 - 실패 조건 Failure:
+  - Required campaign information is missing.
+  - The backend server cannot be reached.
 
 **요청한 프롬프트 요지 / Prompt (summary)**
+I asked the AI to implement an Add Campaign feature in the Marketing tab and connect it to the backend API. After encountering frontend errors such as existing functions like addProduct and exportAnalytics were missing, I asked the AI to rewrite the entire data-access.ts file so I could copy and paste the solution while preserving existing functionality.
 
 **결과에 대한 판단 / Decisions**
 - 채택한 부분과 이유 / Accepted, because:
+  - Kept the existing Campaign interface and API request structure to maintain compatibility with the project.
+  - Added an addCampaign() function that sends campaign data
+  - Preserved existing exports such as addProduct() and exportAnalytics() to avoid breaking product management and analytics features.
 - 수정한 부분과 이유 / Changed, because:
+  - Initially, the missing addCampaign() function caused the campaign-related import error.
 - 폐기한 부분과 이유 / Rejected, because:
 
 **검증 방법 / How it was verified**
-
+1. Checked that addCampaign() was included.
+2. Checked that existing functions like addProduct() and exportAnalytics() remained.
 ---
 (이슈 단위로 반복 / repeat per issue)
 
